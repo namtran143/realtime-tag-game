@@ -1,4 +1,4 @@
-// Optional: simple room manager (not wired by default)
+// Optional simple room manager. It is not used by the default game loop.
 export class Rooms {
   constructor() { this.rooms = new Map(); }
   join(roomId, playerId) {

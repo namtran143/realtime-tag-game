@@ -2,11 +2,18 @@
   "name": "realtime-tag-game",
   "version": "1.0.0",
   "description": "A real-time multiplayer tag game using Node.js, Express, WebSocket and HTML5 Canvas.",
-  "main": "index.js",
+  "main": "source/server/server.js",
   "scripts": {
-    "start": "node source/server/server.js"
+    "start": "node source/server/server.js",
+    "dev": "node source/server/server.js"
   },
-  "keywords": [],
+  "keywords": [
+    "nodejs",
+    "websocket",
+    "express",
+    "html5-canvas",
+    "real-time-game"
+  ],
   "license": "ISC",
   "type": "module",
   "dependencies": {

@@ -1,25 +1,28 @@
 # Realtime Tag Game
 
-A minimal real-time multiplayer tag game built with **Node.js**, **Express**, **WebSocket (ws)** and **HTML5 Canvas**.  
-The project demonstrates a simple client-server architecture, real-time player synchronization, room/gameplay logic, scoring and a leaderboard.
+Realtime Tag Game is a small real-time multiplayer browser game built with Node.js, Express, WebSocket and HTML5 Canvas.  
+The project demonstrates client-server communication, real-time state synchronization, basic gameplay logic, score tracking and a simple leaderboard.
 
 ## Features
 
-- Real-time multiplayer communication using WebSocket
-- Express server serving the client application
-- HTML5 Canvas client interface
-- Player movement and tag gameplay logic
-- Score tracking and leaderboard
-- Basic health check and metrics endpoints
+- Real-time multiplayer communication using WebSocket.
+- Express server serving the browser client.
+- HTML5 Canvas-based game board.
+- Player movement using WASD or arrow keys.
+- Tag gameplay logic with one player as the chaser.
+- Score tracking based on survival time.
+- Top-5 leaderboard stored with SQLite when available.
+- Basic `/health`, `/leaderboard` and `/metrics` endpoints.
 
 ## Technologies
 
 - Node.js
 - Express
 - WebSocket (`ws`)
-- HTML5, CSS, JavaScript
-- SQLite via `better-sqlite3` for leaderboard storage
-- Prometheus client for basic metrics
+- HTML5 Canvas
+- JavaScript
+- SQLite via `better-sqlite3`
+- Prometheus client (`prom-client`)
 
 ## Project Structure
 
@@ -30,33 +33,57 @@ realtime-tag-game/
 ├── source/
 │   ├── server/
 │   │   ├── server.js
+│   │   ├── metrics.js
 │   │   ├── rooms.js
-│   │   ├── score.js
-│   │   └── metrics.js
+│   │   └── score.js
 │   └── client/
 │       └── public/
 │           ├── index.html
 │           ├── client.js
 │           └── ui.js
-└── INSTRUCTION.md
+└── README.md
 ```
 
-## How to Run
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/namtran143/realtime-tag-game.git
+cd realtime-tag-game
+```
+
+### 2. Install dependencies
 
 ```bash
 npm install
+```
+
+### 3. Start the server
+
+```bash
 npm start
 ```
 
-Then open:
+Open the application at:
 
 ```text
 http://localhost:3000
 ```
 
-Open the URL in multiple browser tabs to simulate multiple players.
+To simulate multiple players, open the same URL in multiple browser tabs.
+
+## Available Endpoints
+
+```text
+GET /              Browser game client
+GET /health        Health check endpoint
+GET /leaderboard   Top-5 leaderboard data
+GET /metrics       Basic Prometheus metrics
+```
 
 ## Notes
 
 - `leaderboard.db` is generated automatically when the server runs.
-- `node_modules/`, `.git/`, local database files and temporary files are intentionally excluded from this repository.
+- If SQLite is not available, the project falls back to an in-memory score store.
+- This project is built for academic and portfolio purposes.

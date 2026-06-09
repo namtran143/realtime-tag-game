@@ -26,12 +26,12 @@ ws.onmessage = (ev) => {
     hudRole.textContent = me.it ? "IT" : "RUN";
     hudRole.style.background = me.it ? "#ff4d6d" : "#2b8cff";
   } else if (msg.t === "join" || msg.t === "leave") {
-    // optional UI
+    // Optional UI hook
   } else if (msg.t === "pong") {
     const rtt = Date.now() - msg.at;
     hudPing.textContent = rtt;
   } else if (msg.t === "round.reset") {
-    // optional visual cue
+    // Optional visual cue
   }
 };
 
@@ -76,7 +76,7 @@ function draw() {
   }
   ctx.fillStyle = "#7f86b0";
   ctx.textAlign = "left";
-  ctx.fillText("Move: WASD / Arrow keys — IT (đỏ) đuổi RUN (xanh).", 12, canvas.height - 14);
+  ctx.fillText("Move: WASD / Arrow keys — IT chases RUN.", 12, canvas.height - 14);
 }
 
 function getWsURL() {
